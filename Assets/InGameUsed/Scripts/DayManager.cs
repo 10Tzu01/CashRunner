@@ -38,6 +38,17 @@ public class DayManager : MonoBehaviour
     [Tooltip("Do not also wire this in the Inspector's OnClick; DayManager hooks it itself.")]
     public Button continueButton;
 
+    [Header("Shop Upgrades (buttons auto-created if left empty)")]
+    public Button timeUpgradeButton;     // +seconds on every day
+    public Button speedUpgradeButton;    // +% player speed
+    [Tooltip("Placeholder button: does nothing yet. Hook it up in the Inspector or add code for it later.")]
+    public Button extraButton;
+    public int maxUpgradeLevel = 5;
+    public int timeUpgradeBaseCost = 300;
+    public int speedUpgradeBaseCost = 300;
+    [Tooltip("Each level costs this many times more than the previous one.")]
+    public float upgradeCostGrowth = 1.5f;
+
     private float timeLeft;
     private float escapeTimeLeft;
     private bool escaping;
@@ -45,6 +56,8 @@ public class DayManager : MonoBehaviour
     private int dayStartScore;
     private bool dayActive;
     private bool shopOpen;
+    private int lastDayEarned;
+    private int lastQuota;
 
     public int Quota => baseQuota + (GameData.currentDay - 1) * quotaIncreasePerDay;
     public int DayEarned => GameData.playerScore - dayStartScore;
@@ -52,6 +65,11 @@ public class DayManager : MonoBehaviour
     private void Start()
     {
         if (shopPanel == null || continueButton == null || timeText == null || objectiveText == null) BuildMissingUI();
+
+        BuildUpgradeButtons();
+        if (timeUpgradeButton) timeUpgradeButton.onClick.AddListener(BuyTimeUpgrade);
+        if (speedUpgradeButton) speedUpgradeButton.onClick.AddListener(BuySpeedUpgrade);
+        // extraButton intentionally has no listener yet.
 
         continueButton.onClick.AddListener(ContinueToNextDay);
         shopPanel.SetActive(false);
@@ -92,7 +110,7 @@ public class DayManager : MonoBehaviour
 
     private void StartDay()
     {
-        timeLeft = dayDuration;
+        timeLeft = dayDuration + GameData.DayTimeBonus;   // includes shop time upgrades
         dayStartScore = GameData.playerScore;
         dayActive = true;
         escaping = false;
@@ -146,9 +164,9 @@ public class DayManager : MonoBehaviour
     private void OpenShop()
     {
         shopOpen = true;
-        if (shopTitleText) shopTitleText.text = $"Day {GameData.currentDay} Complete!";
-        if (shopSummaryText)
-            shopSummaryText.text = $"Collected ${DayEarned} / ${Quota}\nBank: ${GameData.playerScore}";
+        lastDayEarned = DayEarned;     // remembered so the summary stays correct after spending money
+        lastQuota = Quota;
+        RefreshShop();
 
         shopPanel.SetActive(true);
         SetPaused(true);
@@ -163,6 +181,52 @@ public class DayManager : MonoBehaviour
         GameData.currentDay++;
         StartDay();
         SetPaused(false);
+    }
+
+    // ---------- Shop upgrades ----------
+
+    private int UpgradeCost(int baseCost, int level)
+    {
+        float raw = baseCost * Mathf.Pow(upgradeCostGrowth, level);
+        return Mathf.RoundToInt(raw / 10f) * 10;
+    }
+
+    public void BuyTimeUpgrade() { TryBuy(ref GameData.dayTimeLevel, timeUpgradeBaseCost); }
+    public void BuySpeedUpgrade() { TryBuy(ref GameData.speedLevel, speedUpgradeBaseCost); }
+
+    private void TryBuy(ref int level, int baseCost)
+    {
+        if (!shopOpen || level >= maxUpgradeLevel) return;
+        int cost = UpgradeCost(baseCost, level);
+        if (GameData.playerScore < cost) return;
+
+        GameData.playerScore -= cost;
+        level++;
+        RefreshShop();
+    }
+
+    private void RefreshShop()
+    {
+        if (shopTitleText) shopTitleText.text = $"Day {GameData.currentDay} Complete!";
+        if (shopSummaryText)
+            shopSummaryText.text = $"Collected ${lastDayEarned} / ${lastQuota}\nBank: ${GameData.playerScore}";
+
+        RefreshUpgradeButton(timeUpgradeButton, $"Longer Days (+{GameData.DayTimeBonusPerLevel:0}s)", GameData.dayTimeLevel, timeUpgradeBaseCost);
+        RefreshUpgradeButton(speedUpgradeButton, $"Faster Runner (+{GameData.SpeedBonusPerLevel * 100f:0}%)", GameData.speedLevel, speedUpgradeBaseCost);
+    }
+
+    private void RefreshUpgradeButton(Button button, string title, int level, int baseCost)
+    {
+        if (!button) return;
+        bool maxed = level >= maxUpgradeLevel;
+        int cost = UpgradeCost(baseCost, level);
+
+        var label = button.GetComponentInChildren<TextMeshProUGUI>();
+        if (label)
+            label.text = maxed ? $"{title}\nMAX ({level}/{maxUpgradeLevel})"
+                               : $"{title}\nLv {level}/{maxUpgradeLevel}  -  ${cost}";
+
+        button.interactable = !maxed && GameData.playerScore >= cost;
     }
 
     private void SetPaused(bool paused)
@@ -234,9 +298,6 @@ public class DayManager : MonoBehaviour
 
             shopTitleText = MakeText(shopPanel.transform, "ShopTitle", 72, new Vector2(0.5f, 0.5f), new Vector2(0, 280), new Vector2(1200, 100));
             shopSummaryText = MakeText(shopPanel.transform, "ShopSummary", 48, new Vector2(0.5f, 0.5f), new Vector2(0, 130), new Vector2(1200, 160));
-            var soon = MakeText(shopPanel.transform, "ShopPlaceholder", 36, new Vector2(0.5f, 0.5f), new Vector2(0, -20), new Vector2(1200, 80));
-            soon.text = "(Item shop coming soon)";
-            soon.color = new Color(1f, 1f, 1f, 0.6f);
         }
 
         if (continueButton == null)
@@ -245,7 +306,7 @@ public class DayManager : MonoBehaviour
             btnGO.transform.SetParent(shopPanel.transform, false);
             var brt = btnGO.GetComponent<RectTransform>();
             brt.anchorMin = brt.anchorMax = new Vector2(0.5f, 0.5f);
-            brt.anchoredPosition = new Vector2(0, -200);
+            brt.anchoredPosition = new Vector2(0, -260);
             brt.sizeDelta = new Vector2(420, 100);
             btnGO.GetComponent<Image>().color = new Color(0.2f, 0.7f, 0.3f, 1f);
             continueButton = btnGO.GetComponent<Button>();
@@ -253,6 +314,32 @@ public class DayManager : MonoBehaviour
             var label = MakeText(btnGO.transform, "Label", 44, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(420, 100));
             label.text = "Next Day";
         }
+    }
+
+    // Creates whichever upgrade buttons were not assigned in the Inspector.
+    private void BuildUpgradeButtons()
+    {
+        if (timeUpgradeButton == null)
+            timeUpgradeButton = MakeShopButton("TimeUpgradeButton", new Vector2(-440, -40), new Color(0.2f, 0.45f, 0.85f, 1f), "");
+        if (speedUpgradeButton == null)
+            speedUpgradeButton = MakeShopButton("SpeedUpgradeButton", new Vector2(0, -40), new Color(0.9f, 0.55f, 0.1f, 1f), "");
+        if (extraButton == null)
+            extraButton = MakeShopButton("ExtraButton", new Vector2(440, -40), new Color(0.45f, 0.45f, 0.5f, 1f), "Coming Soon");
+    }
+
+    private Button MakeShopButton(string name, Vector2 pos, Color color, string text)
+    {
+        var go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
+        go.transform.SetParent(shopPanel.transform, false);
+        var rt = go.GetComponent<RectTransform>();
+        rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+        rt.anchoredPosition = pos;
+        rt.sizeDelta = new Vector2(400, 150);
+        go.GetComponent<Image>().color = color;
+
+        var label = MakeText(go.transform, "Label", 30, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(380, 140));
+        label.text = text;
+        return go.GetComponent<Button>();
     }
 
     private TextMeshProUGUI MakeText(Transform parent, string name, float size, Vector2 anchor, Vector2 pos, Vector2 dims)

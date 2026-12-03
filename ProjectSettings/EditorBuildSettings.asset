@@ -8,4 +8,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/backup3.unity
     guid: 2f3d473c276cc5647a018201b050dcd1
-  m_configObjects: {}
+  m_configObjects:
+    com.unity.adaptivePerformance.basic.provider_settings: {fileID: 11400000, guid: f2b5caceada2ae34883d92ad20c3e999, type: 2}
+    com.unity.adaptiveperformance.loader_settings: {fileID: 11400000, guid: 69783a19266c7954fbc8568d769e42a2, type: 2}
+    com.unity.adaptiveperformance.simulator.provider_settings: {fileID: 11400000, guid: 8ced7ccefff9a8a4187db9e0172d7c37, type: 2}
