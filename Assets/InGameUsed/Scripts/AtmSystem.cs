@@ -3,10 +3,14 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using TMPro;
+using Unity.VisualScripting;
 
 public class AtmSystem : MonoBehaviour
 {
     [Header("References")]
+
+    [SerializeField] TextMeshProUGUI prompt_e;
+
     public GameObject cashPrefab;
     public Transform spawnPoint;
     public Image progressBar;          // optional UI Image (Image Type = Filled)
@@ -70,6 +74,8 @@ public class AtmSystem : MonoBehaviour
         if (cooldownText != null) cooldownText.gameObject.SetActive(false);
 
         Log("Ready. Walk into the trigger zone and hold " + key + " for " + holdTime + "s.");
+
+        progressBar.gameObject.SetActive(false);
     }
 
     // ---------- Trigger ----------
@@ -79,6 +85,11 @@ public class AtmSystem : MonoBehaviour
         {
             playerInside = true;
             Log($"Player ENTERED zone ({other.name}).");
+            
+            if(cooldownTimer == 0)
+            {
+                prompt_e.gameObject.SetActive(true);
+            }
         }
         else
         {
@@ -93,6 +104,7 @@ public class AtmSystem : MonoBehaviour
             playerInside = false;
             Log("Player LEFT zone.");
             CancelHold();
+            prompt_e.gameObject.SetActive(false);
         }
     }
 
@@ -123,6 +135,8 @@ public class AtmSystem : MonoBehaviour
 
         if (keyControl.isPressed)
         {
+            if (progressBar != null) progressBar.gameObject.SetActive(true);
+
             if (!holding)
             {
                 holding = true;
@@ -157,11 +171,14 @@ public class AtmSystem : MonoBehaviour
                 Log($"ATM BREACHED! +{scorePerRob} (score {GameData.playerScore}). Total ATMs broken: {GameData.atmsBroken}");
 
                 StartCoroutine(SpewCash());
+                if (prompt_e != null) prompt_e.gameObject.SetActive(false);
+                if (progressBar != null) progressBar.gameObject.SetActive(false);
             }
         }
         else
         {
             CancelHold();
+            if (progressBar != null) progressBar.gameObject.SetActive(false);
         }
     }
 

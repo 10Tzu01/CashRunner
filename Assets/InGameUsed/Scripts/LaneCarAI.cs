@@ -69,6 +69,7 @@ public class LaneCarAI : MonoBehaviour
                 // Dead end: stop.
                 CurrentSpeed = Mathf.MoveTowards(CurrentSpeed, 0f, braking * dt);
                 transform.position += fwd * CurrentSpeed * dt;
+                SnapToGround();
                 return;
             }
             target = nxt;
@@ -165,5 +166,17 @@ public class LaneCarAI : MonoBehaviour
         if (target == null) return;
         Gizmos.color = Color.green;
         Gizmos.DrawLine(transform.position + Vector3.up, target.transform.position + Vector3.up * 0.4f);
+    }
+
+    private void SnapToGround()
+    {
+        Vector3 origin = transform.position + Vector3.up * 2f;
+        if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, 10f))
+        {
+            Vector3 pos = transform.position;
+            pos.y = hit.point.y;
+            transform.position = pos;
+            Debug.Log(hit.collider.gameObject.name);
+        }
     }
 }

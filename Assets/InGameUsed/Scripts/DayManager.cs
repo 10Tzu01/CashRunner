@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
 using TMPro;
+using Unity.VisualScripting;
 
 // Put this on an empty GameObject in the NewMap scene.
 // Each day lasts dayDuration seconds.
@@ -46,12 +47,18 @@ public class DayManager : MonoBehaviour
     private bool dayActive;
     private bool shopOpen;
 
+    public MenuManager menuUI;
+
     public int Quota => baseQuota + (GameData.currentDay - 1) * quotaIncreasePerDay;
     public int DayEarned => GameData.playerScore - dayStartScore;
 
     private void Start()
     {
-        if (shopPanel == null || continueButton == null || timeText == null || objectiveText == null) BuildMissingUI();
+        if (menuUI == null)
+            menuUI = FindFirstObjectByType<MenuManager>();
+
+        if (shopPanel == null || continueButton == null || timeText == null || objectiveText == null)
+            BuildMissingUI();
 
         continueButton.onClick.AddListener(ContinueToNextDay);
         shopPanel.SetActive(false);
@@ -64,6 +71,21 @@ public class DayManager : MonoBehaviour
 
         if (!dayActive || GameData.GamePause) return;   // waits while main menu / pause / shop is open
         if (GameData.playerLives <= 0) { dayActive = false; escaping = false; return; }
+
+        //if (menuUI.mainMenuPanel.activeSelf || menuUI.settingsMenuPanel.activeSelf || menuUI.pauseMenuPanel.activeSelf)
+        //{
+        //    dayText.gameObject.SetActive(false);
+        //    timeText.gameObject.SetActive(false);
+        //    quotaText.gameObject.SetActive(false);
+        //    objectiveText.gameObject.SetActive(false);
+        //}
+        //else
+        //{
+        //    dayText.gameObject.SetActive(true);
+        //    timeText.gameObject.SetActive(true);
+        //    quotaText.gameObject.SetActive(true);
+        //    objectiveText.gameObject.SetActive(false);
+        //}
 
         if (escaping)
         {
@@ -175,6 +197,19 @@ public class DayManager : MonoBehaviour
 
     private void UpdateHUD()
     {
+        bool menuScreenOpen = menuUI != null && (
+            (menuUI.mainMenuPanel != null && menuUI.mainMenuPanel.activeInHierarchy) ||
+            (menuUI.settingsMenuPanel != null && menuUI.settingsMenuPanel.activeInHierarchy) ||
+            (menuUI.pauseMenuPanel != null && menuUI.pauseMenuPanel.activeInHierarchy)
+        // Add any other panel here, e.g. menuUI.gameOverPanel != null && menuUI.gameOverPanel.activeInHierarchy
+        );
+
+        bool hideHUD = menuScreenOpen || shopOpen || GameData.GamePause;
+
+        SetHUDVisible(!hideHUD);
+
+        if (hideHUD) return;
+
         if (dayText) dayText.text = "Day " + GameData.currentDay;
         if (quotaText) quotaText.text = $"${Mathf.Max(0, DayEarned)} / ${Quota}";
         if (timeText)
@@ -189,6 +224,21 @@ public class DayManager : MonoBehaviour
             else if (exitOpen) { objectiveText.text = "QUOTA MET - HEAD TO THE EXIT!"; objectiveText.color = Color.green; }
             else objectiveText.text = "";
         }
+    }
+
+    private void SetHUDVisible(bool visible)
+    {
+        if (dayText != null && dayText.gameObject.activeSelf != visible)
+            dayText.gameObject.SetActive(visible);
+
+        if (timeText != null && timeText.gameObject.activeSelf != visible)
+            timeText.gameObject.SetActive(visible);
+
+        if (quotaText != null && quotaText.gameObject.activeSelf != visible)
+            quotaText.gameObject.SetActive(visible);
+
+        if (objectiveText != null && objectiveText.gameObject.activeSelf != visible)
+            objectiveText.gameObject.SetActive(visible);
     }
 
     // ---------- Auto-built UI (only creates what you didn't assign) ----------

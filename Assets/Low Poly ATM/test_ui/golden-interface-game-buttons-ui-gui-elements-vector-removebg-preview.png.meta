@@ -1,0 +1,1282 @@
+fileFormatVersion: 2
+guid: ae6aef66f88967344bff11efda6dcf5b
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_0
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 322
+        width: 135
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7584272deeb55044eb8f82ec02d048a2
+      internalID: 1233340883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_1
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 321
+        width: 45
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d6e005ff3e1438498527cfe0e3bce77
+      internalID: -1248832521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_2
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 321
+        width: 46
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf64017a16901824aadac28910d88078
+      internalID: 2036753670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_3
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 321
+        width: 71
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01048d8a551a2f7489a96fbcf5ae6dd9
+      internalID: 516411354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_4
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 312
+        width: 52
+        height: 51
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7a977fa73c1adb44b303dca7583ea9a
+      internalID: 1169634854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_5
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 312
+        width: 53
+        height: 51
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e767bf6fe8619543980c8a6dbfda7d7
+      internalID: -2078793904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_6
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 275
+        width: 138
+        height: 98
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdebb9453dc89f942ab167071f063874
+      internalID: -215042101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_7
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 271
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3f132ea747b0cf4ea36bed8ecd6ed1d
+      internalID: -2131116404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_8
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 271
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe7bcc55b8407534bb66c1e767e12dfc
+      internalID: 1156483297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_9
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 271
+        width: 46
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 979f6b6d8c046034092ff60fd026cf47
+      internalID: 1976372808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_10
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 274
+        width: 42
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35e1a293d78521446873a7ebd24f0ae9
+      internalID: 796828633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_11
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 273
+        width: 40
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb5da02903a44524e94b2fa9712fe836
+      internalID: -1253931267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_12
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 272
+        width: 65
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aad07698fa49bf54f9e79e5ad3a593e7
+      internalID: 346972675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_13
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 265
+        width: 35
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c18cdaec48d2cd2499ef114d6d4efec3
+      internalID: -909217717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_14
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 265
+        width: 35
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58606de56d7524f438b0bd0f669f02e3
+      internalID: 1552578542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_15
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 265
+        width: 35
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 761587d51cacf204683acd6490dfabb9
+      internalID: 2107978285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_16
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 265
+        width: 36
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a49171599fd43b245ba52f013d5f5fae
+      internalID: 2075349393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_17
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 195
+        width: 135
+        height: 67
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e4c67cacba0cea4a8a7899b83765305
+      internalID: 1884571977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_18
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 194
+        width: 24
+        height: 67
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d2bfd32e14b5154fb5e3497529a9c16
+      internalID: 1676613712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_19
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 85
+        width: 120
+        height: 175
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56b1b07bffc7e5845bfa77800771dac1
+      internalID: -570356185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_20
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 228
+        width: 35
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f26ba20f810248479101fe5ad096829
+      internalID: 1507600505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_21
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 228
+        width: 36
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8f53fe049c289641aadea2939db705d
+      internalID: -469907631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_22
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 228
+        width: 35
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ec50ff18c0d49d49a26c5935f6350b4
+      internalID: 1482420704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_23
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 228
+        width: 37
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 151e778d429484c4ea5ff08db3bd74d8
+      internalID: 1930436468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_24
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 188
+        width: 67
+        height: 71
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4550f9c36339fd4091537ce13d2ce74
+      internalID: 626548028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_25
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 222
+        width: 64
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55d0ace3501352e4b89c552749f9e354
+      internalID: 1840020759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_26
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 190
+        width: 36
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c5dc73113d7619438db1f75e4bfe8b8
+      internalID: -1255791847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_27
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 190
+        width: 36
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31febdfb49fee374ba7c8f1c21edf4a7
+      internalID: -1907269458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_28
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 190
+        width: 36
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a390ee43a4ea08b4389f45944e6dcb2e
+      internalID: -1663118981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_29
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 190
+        width: 37
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48cb1d960093bf843bdfe907931bd370
+      internalID: 1859796498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_30
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 178
+        width: 35
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7b5fcff354679f4a906dd0ce429887c
+      internalID: -71948475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_31
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 178
+        width: 35
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c264d8a984a7d6d4b807985ec9124953
+      internalID: -26420545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_32
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 152
+        width: 171
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02978482418234f47baad9ac44abbac4
+      internalID: 217674931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_33
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 152
+        width: 36
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b44f8d16479a3746a8468c180d14534
+      internalID: -597215423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_34
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 152
+        width: 35
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a38708699dd2e384e947c758aac4d633
+      internalID: -621260457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_35
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 152
+        width: 35
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb51b8ec0bdd1794d839e06a8293166f
+      internalID: 1501645861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_36
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 152
+        width: 37
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 639ca37aebd3a8b4eb63ae57c2bb489a
+      internalID: 910211722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_37
+      rect:
+        serializedVersion: 2
+        x: 515
+        y: 133
+        width: 103
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25ef55b133907c144acede2974daef79
+      internalID: -2027871958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_38
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 119
+        width: 170
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dfa429728546b647bfd596e7ae7c16a
+      internalID: -581242942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_39
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 115
+        width: 35
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd4d209d82f545d40a02fcd29eb0139b
+      internalID: 771818800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_40
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 115
+        width: 35
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf09f6c52eacd7e408ef522983b497b2
+      internalID: -879900579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_41
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 115
+        width: 35
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f850c624d817be345808368bc4a370e9
+      internalID: 837102363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_42
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 114
+        width: 36
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e792a30dd4088b842ba53eb71f377fbc
+      internalID: -1117225208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_43
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 15
+        width: 131
+        height: 111
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 968e31a6be27f1e43bd6113c920ba549
+      internalID: -1279629256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_44
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 76
+        width: 59
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 215d28c737492d94f91bbfe995edcd39
+      internalID: 2107189323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_45
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 77
+        width: 64
+        height: 34
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53c552ab028939846b1c18be6a8c4d73
+      internalID: -720361015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_46
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 76
+        width: 23
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e47fd449f635aab4b9971b1269d2da43
+      internalID: -1880186416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_47
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 10
+        width: 139
+        height: 97
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5ea8a26e09ccc843ac12f27651c53d9
+      internalID: 2139323038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_48
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 22
+        width: 162
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34d5f4a4354aa7a45ab3c927d9b16638
+      internalID: 898130832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_49
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 19
+        width: 137
+        height: 46
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1df39ed8f81d7646a0534df43c77d8c
+      internalID: 764248193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: bc48292804de2bb4db988af42a9cea39
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_0: 1233340883
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_1: -1248832521
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_10: 796828633
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_11: -1253931267
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_12: 346972675
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_13: -909217717
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_14: 1552578542
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_15: 2107978285
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_16: 2075349393
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_17: 1884571977
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_18: 1676613712
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_19: -570356185
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_2: 2036753670
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_20: 1507600505
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_21: -469907631
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_22: 1482420704
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_23: 1930436468
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_24: 626548028
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_25: 1840020759
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_26: -1255791847
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_27: -1907269458
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_28: -1663118981
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_29: 1859796498
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_3: 516411354
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_30: -71948475
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_31: -26420545
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_32: 217674931
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_33: -597215423
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_34: -621260457
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_35: 1501645861
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_36: 910211722
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_37: -2027871958
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_38: -581242942
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_39: 771818800
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_4: 1169634854
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_40: -879900579
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_41: 837102363
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_42: -1117225208
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_43: -1279629256
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_44: 2107189323
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_45: -720361015
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_46: -1880186416
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_47: 2139323038
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_48: 898130832
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_49: 764248193
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_5: -2078793904
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_6: -215042101
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_7: -2131116404
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_8: 1156483297
+      golden-interface-game-buttons-ui-gui-elements-vector-removebg-preview_9: 1976372808
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
