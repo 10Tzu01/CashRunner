@@ -54,7 +54,7 @@ public class PlayerMovement : MonoBehaviour
         Vector3 moveDir = camForward * input.z + camRight * input.x;
 
         // ---- Horizontal movement ----
-        float targetSpeed = sprint ? sprintSpeed : walkSpeed;
+        float targetSpeed = (sprint ? sprintSpeed : walkSpeed) * GameData.SpeedMultiplier;   // shop speed upgrade
         Vector3 targetVelocity = moveDir * targetSpeed;
         horizontalVelocity = Vector3.Lerp(horizontalVelocity, targetVelocity, acceleration * Time.deltaTime);
 
@@ -88,4 +88,4 @@ public class PlayerMovement : MonoBehaviour
         Quaternion target = Quaternion.LookRotation(direction);
         transform.rotation = Quaternion.Slerp(transform.rotation, target, turnSpeed * Time.deltaTime);
     }
-}   
+}
