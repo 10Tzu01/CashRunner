@@ -16,6 +16,11 @@ public class DayManager : MonoBehaviour
     public float dayDuration = 180f;          // seconds per day
     public int baseQuota = 500;               // quota on day 1
     public int quotaIncreasePerDay = 250;     // added for each later day
+    [Tooltip("Score multiplier gained per day (0.3 = Day 1 is 1.0x, Day 2 is 1.3x, Day 3 is 1.6x, ...).")]
+    public float scoreMultiplierPerDay = 0.3f;
+
+    [Header("Police Scaling")]
+    public CopSpawner copSpawner;
 
     [Header("Escape Phase")]
     [Tooltip("Seconds the player gets to reach the exit after the day timer ends.")]
@@ -79,19 +84,20 @@ public class DayManager : MonoBehaviour
     private float escapeTimeLeft;
     private bool escaping;
     private bool exitOpen;
-    private int dayStartScore;
+    private int dayStartCash;
     private bool dayActive;
     private bool shopOpen;
     private int lastDayEarned;
     private int lastQuota;
 
     public int Quota => baseQuota + (GameData.currentDay - 1) * quotaIncreasePerDay;
-    public int DayEarned => GameData.playerScore - dayStartScore;
+    public int DayEarned => GameData.playerCash - dayStartCash;
 
     private void Awake()
     {
         GameData.dayTimeBonusPerLevel = dayTimeBonusPerLevel;
         GameData.speedBonusPerLevel = speedBonusPerLevel;
+        GameData.scoreMultiplierPerDay = scoreMultiplierPerDay;
     }
 
     private void Start()
@@ -142,7 +148,7 @@ public class DayManager : MonoBehaviour
     {
         currentDayTotalDuration = Mathf.Max(1f, dayDuration + GameData.DayTimeBonus);
         timeLeft = currentDayTotalDuration;
-        dayStartScore = GameData.playerScore;
+        dayStartCash = GameData.playerCash;
         dayActive = true;
         escaping = false;
         SetExitOpen(false);
@@ -153,6 +159,9 @@ public class DayManager : MonoBehaviour
         GameData.playerSpotted = false;
         GameData.hasLastKnown = false;
         GameData.isRobbing = false;
+
+        if (copSpawner != null)
+            copSpawner.SpawnForDay(GameData.currentDay);
     }
 
     private void BeginEscape()
@@ -230,9 +239,9 @@ public class DayManager : MonoBehaviour
     {
         if (!shopOpen || level >= maxUpgradeLevel) return;
         int cost = UpgradeCost(baseCost, level);
-        if (GameData.playerScore < cost) return;
+        if (GameData.playerCash < cost) return;
 
-        GameData.playerScore -= cost;
+        GameData.playerCash -= cost;
         level++;
         RefreshShop();
     }
@@ -241,7 +250,7 @@ public class DayManager : MonoBehaviour
     {
         if (shopTitleText) shopTitleText.text = $"{dayPrefix}{GameData.currentDay} Complete!";
         if (shopSummaryText)
-            shopSummaryText.text = $"Collected ${lastDayEarned} / ${lastQuota}\nBank: ${GameData.playerScore}";
+            shopSummaryText.text = $"Collected ${lastDayEarned} / ${lastQuota}\nBank: ${GameData.playerCash}";
 
         RefreshUpgradeButton(
             timeUpgradeButton,
@@ -267,7 +276,7 @@ public class DayManager : MonoBehaviour
             label.text = maxed ? $"{title}\nMAX ({level}/{maxUpgradeLevel})"
                                : $"{title}\nLv {level}/{maxUpgradeLevel}  -  ${cost}";
 
-        button.interactable = !maxed && GameData.playerScore >= cost;
+        button.interactable = !maxed && GameData.playerCash >= cost;
     }
 
     private void SetPaused(bool paused)

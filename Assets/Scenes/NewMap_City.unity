@@ -256,6 +256,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -5
       objectReference: {fileID: 0}
+    - target: {fileID: 392360033653845656, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 255
+      objectReference: {fileID: 0}
     - target: {fileID: 455779634581521867, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -2.0002441
@@ -286,7 +290,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1598379215607834548, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1648083406491825290, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -302,7 +306,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2091619105919232722, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2184225578533600345, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
       propertyPath: m_fontSize
@@ -527,6 +531,10 @@ PrefabInstance:
     - target: {fileID: 5451610651779835850, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5595445516807875285, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 195
       objectReference: {fileID: 0}
     - target: {fileID: 6034841914504584287, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -1288,6 +1296,8 @@ MonoBehaviour:
   dayDuration: 180
   baseQuota: 500
   quotaIncreasePerDay: 250
+  scoreMultiplierPerDay: 0.3
+  copSpawner: {fileID: 3000007000}
   escapeDuration: 30
   exitMarker: {fileID: 2115824035}
   sunLight: {fileID: 832437984}
@@ -67058,6 +67068,50 @@ MonoBehaviour:
   next:
   - {fileID: 3000002829}
   speedLimit: 0
+--- !u!1 &3000002909
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3000002910}
+  - component: {fileID: 3000007000}
+  m_Layer: 0
+  m_Name: Cops Routes
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3000002910
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3000002909}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3000004001}
+  - {fileID: 3000004108}
+  - {fileID: 3000004215}
+  - {fileID: 3000004322}
+  - {fileID: 3000004429}
+  - {fileID: 3000004536}
+  - {fileID: 3000004643}
+  - {fileID: 3000004750}
+  - {fileID: 3000004857}
+  - {fileID: 3000004964}
+  - {fileID: 3000005071}
+  - {fileID: 3000005178}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &3000003076
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -67535,49 +67589,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
---- !u!1 &3000002909
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3000002910}
-  m_Layer: 0
-  m_Name: Cops Routes
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3000002910
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3000002909}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 3000004001}
-  - {fileID: 3000004108}
-  - {fileID: 3000004215}
-  - {fileID: 3000004322}
-  - {fileID: 3000004429}
-  - {fileID: 3000004536}
-  - {fileID: 3000004643}
-  - {fileID: 3000004750}
-  - {fileID: 3000004857}
-  - {fileID: 3000004964}
-  - {fileID: 3000005071}
-  - {fileID: 3000005178}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3000004000
 GameObject:
   m_ObjectHideFlags: 0
@@ -90661,6 +90672,29 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fb998810f71be6942acb5f4224be6a98, type: 3}
+--- !u!114 &3000007000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3000002909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a7b3c4d5e6f708192a3b4c5d6e7f801, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CopSpawner
+  copPrefab: {fileID: 3000007001}
+  routesRoot: {fileID: 3000002910}
+  baseCopsPerRoute: 1
+  extraCopsPerDay: 1
+  maxCopsPerRoute: 4
+  countExistingSceneCops: 1
+--- !u!1 &3000007001 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2149317688370508721, guid: fb998810f71be6942acb5f4224be6a98, type: 3}
+  m_PrefabInstance: {fileID: 870352921}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

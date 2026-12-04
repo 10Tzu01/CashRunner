@@ -3,7 +3,9 @@ using UnityEngine;
 
 public static class GameData
 {
-    public static int playerScore = 0;
+    public static int playerCash = 0;          // actual money earned & spent in the shop
+    public static int playerScore = 0;         // multiplied by day multiplier (1x, 1.3x, 1.6x, ...)
+    public static float scoreMultiplierPerDay = 0.3f;
     public static string playerName = "Player 1";
     public static float masterVolume = 0.8f;
     public static bool isMusicOn = true;
@@ -20,6 +22,13 @@ public static class GameData
     public static int speedLevel = 0;
     public static float DayTimeBonus => dayTimeLevel * dayTimeBonusPerLevel;
     public static float SpeedMultiplier => 1f + speedLevel * speedBonusPerLevel;
+    public static float ScoreMultiplier => 1f + Mathf.Max(0, currentDay - 1) * scoreMultiplierPerDay;
+
+    public static void AddCash(int cashAmount)
+    {
+        playerCash += cashAmount;
+        playerScore += Mathf.RoundToInt(cashAmount * ScoreMultiplier);
+    }
 
 
     public static int maxLives = 3;
@@ -80,6 +89,7 @@ public static class GameData
 
     public static void ResetData()
     {
+        playerCash = 0;
         playerScore = 0;
         playerName = "Player 1";
         atmsBroken = 0;
