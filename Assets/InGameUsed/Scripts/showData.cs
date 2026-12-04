@@ -4,6 +4,7 @@ using TMPro;
 public class showData : MonoBehaviour
 {
     public TextMeshProUGUI scoreText;
+    public TextMeshProUGUI cashText;
     public TextMeshProUGUI timeText;
 
     private float elapsed;
@@ -13,7 +14,10 @@ public class showData : MonoBehaviour
         if (!GameData.GamePause) elapsed += Time.deltaTime;
 
         if (scoreText != null)
-            scoreText.text = "Score: " + GameData.playerScore;
+            scoreText.text = $"Score: {GameData.playerScore} ({GameData.ScoreMultiplier:0.0}x)";
+
+        if (cashText != null)
+            cashText.text = $"Cash: ${GameData.playerCash}";
 
         if (timeText != null)
         {

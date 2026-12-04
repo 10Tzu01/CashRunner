@@ -163,12 +163,12 @@ public class AtmSystem : MonoBehaviour
                 // breach: ATM goes on cooldown, player gets paid
                 hasBeenBreached = true;
                 cooldownTimer = cooldownTime;
-                GameData.playerScore += scorePerRob;
+                GameData.AddCash(scorePerRob);
                 ShowReward();
                 GameData.atmsBroken++;
                 GameData.StartWanted();                          // wanted timer turns ON (100%)
                 GameData.RaiseAtmBreached(transform.position);   // tells the cops
-                Log($"ATM BREACHED! +{scorePerRob} (score {GameData.playerScore}). Total ATMs broken: {GameData.atmsBroken}");
+                Log($"ATM BREACHED! +${scorePerRob} (cash ${GameData.playerCash}, score {GameData.playerScore} @ {GameData.ScoreMultiplier:0.0}x). Total ATMs broken: {GameData.atmsBroken}");
 
                 StartCoroutine(SpewCash());
                 if (prompt_e != null) prompt_e.gameObject.SetActive(false);
