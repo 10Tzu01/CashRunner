@@ -3,7 +3,7 @@ using UnityEngine;
 
 public static class GameData
 {
-    public static int playerCash = 0;          // actual money earned & spent in the shop
+    public static int playerPoint = 0;          // actual money earned & spent in the shop
     public static int playerScore = 0;         // multiplied by day multiplier (1x, 1.3x, 1.6x, ...)
     public static float scoreMultiplierPerDay = 0.3f;
     public static string playerName = "Player 1";
@@ -26,7 +26,7 @@ public static class GameData
 
     public static void AddCash(int cashAmount)
     {
-        playerCash += cashAmount;
+        playerPoint += cashAmount;
         playerScore += Mathf.RoundToInt(cashAmount * ScoreMultiplier);
     }
 
@@ -89,7 +89,7 @@ public static class GameData
 
     public static void ResetData()
     {
-        playerCash = 0;
+        playerPoint = 0;
         playerScore = 0;
         playerName = "Player 1";
         atmsBroken = 0;

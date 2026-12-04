@@ -91,7 +91,7 @@ public class DayManager : MonoBehaviour
     private int lastQuota;
 
     public int Quota => baseQuota + (GameData.currentDay - 1) * quotaIncreasePerDay;
-    public int DayEarned => GameData.playerCash - dayStartCash;
+    public int DayEarned => GameData.playerPoint - dayStartCash;
 
     private void Awake()
     {
@@ -148,7 +148,7 @@ public class DayManager : MonoBehaviour
     {
         currentDayTotalDuration = Mathf.Max(1f, dayDuration + GameData.DayTimeBonus);
         timeLeft = currentDayTotalDuration;
-        dayStartCash = GameData.playerCash;
+        dayStartCash = GameData.playerPoint;
         dayActive = true;
         escaping = false;
         SetExitOpen(false);
@@ -239,9 +239,9 @@ public class DayManager : MonoBehaviour
     {
         if (!shopOpen || level >= maxUpgradeLevel) return;
         int cost = UpgradeCost(baseCost, level);
-        if (GameData.playerCash < cost) return;
+        if (GameData.playerPoint < cost) return;
 
-        GameData.playerCash -= cost;
+        GameData.playerPoint -= cost;
         level++;
         RefreshShop();
     }
@@ -250,7 +250,7 @@ public class DayManager : MonoBehaviour
     {
         if (shopTitleText) shopTitleText.text = $"{dayPrefix}{GameData.currentDay} Complete!";
         if (shopSummaryText)
-            shopSummaryText.text = $"Collected ${lastDayEarned} / ${lastQuota}\nBank: ${GameData.playerCash}";
+            shopSummaryText.text = $"Collected ${lastDayEarned} / ${lastQuota}\nPoints: {GameData.playerPoint}";
 
         RefreshUpgradeButton(
             timeUpgradeButton,
@@ -274,9 +274,9 @@ public class DayManager : MonoBehaviour
         var label = button.GetComponentInChildren<TextMeshProUGUI>();
         if (label)
             label.text = maxed ? $"{title}\nMAX ({level}/{maxUpgradeLevel})"
-                               : $"{title}\nLv {level}/{maxUpgradeLevel}  -  ${cost}";
+                               : $"{title}\nLv {level}/{maxUpgradeLevel}  -  {cost} Pts";
 
-        button.interactable = !maxed && GameData.playerCash >= cost;
+        button.interactable = !maxed && GameData.playerPoint >= cost;
     }
 
     private void SetPaused(bool paused)

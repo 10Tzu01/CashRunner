@@ -8,13 +8,16 @@ public class MenuManager : MonoBehaviour
     [Header("Menu Panels")]
     public GameObject mainMenuPanel;       
     public GameObject settingsMenuPanel;   
-    public GameObject pauseMenuPanel;      
+    public GameObject pauseMenuPanel;
+    public GameObject pauseBlurVolume;
+    
 
     [Header("Game Over")]
     public GameObject restartMenuPanel;    
-    public TextMeshProUGUI restartScoreText;  
+    public TextMeshProUGUI restartScoreText;
+    public GameObject pauseBlurVolumeRestart;
 
-   
+
     private static bool skipMainMenuOnce = false;
     private bool isGameOver = false;
 
@@ -100,6 +103,7 @@ public class MenuManager : MonoBehaviour
         settingsMenuPanel.SetActive(false);
         pauseMenuPanel.SetActive(true);
         Pause(true);
+        pauseBlurVolume.SetActive(true);
     }
 
     public void ClosePauseMenu()       
@@ -108,6 +112,7 @@ public class MenuManager : MonoBehaviour
         settingsMenuPanel.SetActive(false);
         mainMenuPanel.SetActive(false);
         Pause(false);
+        pauseBlurVolume.SetActive(false);
     }
 
     // ---------- Game Over / Restart ----------
@@ -124,10 +129,12 @@ public class MenuManager : MonoBehaviour
         else Debug.LogError("[MenuManager] Restart Menu Panel is not assigned.", this);
 
         Pause(true);
+        pauseBlurVolumeRestart.SetActive(true);
     }
 
     public void RestartGame()         
     {
+        pauseBlurVolumeRestart.SetActive(false);
         GameData.ResetData();
         skipMainMenuOnce = true;
         Time.timeScale = 1f;

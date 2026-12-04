@@ -86,9 +86,13 @@ public class AtmSystem : MonoBehaviour
             playerInside = true;
             Log($"Player ENTERED zone ({other.name}).");
             
-            if(cooldownTimer == 0)
+            if(hasBeenBreached == false)
             {
-                prompt_e.gameObject.SetActive(true);
+                if (prompt_e != null) prompt_e.gameObject.SetActive(true);
+            }
+            else
+            {
+                if (cooldownText != null) cooldownText.gameObject.SetActive(true);
             }
         }
         else
@@ -105,6 +109,7 @@ public class AtmSystem : MonoBehaviour
             Log("Player LEFT zone.");
             CancelHold();
             prompt_e.gameObject.SetActive(false);
+            cooldownText.gameObject.SetActive(false);
         }
     }
 
@@ -163,12 +168,16 @@ public class AtmSystem : MonoBehaviour
                 // breach: ATM goes on cooldown, player gets paid
                 hasBeenBreached = true;
                 cooldownTimer = cooldownTime;
+                if (playerInside && cooldownText != null)
+                {
+                    cooldownText.gameObject.SetActive(true);
+                }
                 GameData.AddCash(scorePerRob);
                 ShowReward();
                 GameData.atmsBroken++;
                 GameData.StartWanted();                          // wanted timer turns ON (100%)
                 GameData.RaiseAtmBreached(transform.position);   // tells the cops
-                Log($"ATM BREACHED! +${scorePerRob} (cash ${GameData.playerCash}, score {GameData.playerScore} @ {GameData.ScoreMultiplier:0.0}x). Total ATMs broken: {GameData.atmsBroken}");
+                Log($"ATM BREACHED! +${scorePerRob} (cash ${GameData.playerPoint}, score {GameData.playerScore} @ {GameData.ScoreMultiplier:0.0}x). Total ATMs broken: {GameData.atmsBroken}");
 
                 StartCoroutine(SpewCash());
                 if (prompt_e != null) prompt_e.gameObject.SetActive(false);
@@ -191,8 +200,13 @@ public class AtmSystem : MonoBehaviour
 
         if (cooldownText != null)
         {
-            cooldownText.gameObject.SetActive(true);
-            cooldownText.text = "Ready in " + Mathf.CeilToInt(Mathf.Max(0f, cooldownTimer)) + "s";
+            bool showCooldown = playerInside && cooldownTimer > 0f;
+            cooldownText.gameObject.SetActive(showCooldown);
+
+            if (showCooldown)
+            {
+                cooldownText.text = "Ready in " + Mathf.CeilToInt(cooldownTimer) + "s";
+            }
         }
 
         // wait for the cash to finish spewing before re-arming
