@@ -284,6 +284,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1598379215607834548, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1648083406491825290, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: -1.0001221
@@ -374,7 +378,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4233871742070581312, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
       propertyPath: m_fontSize
-      value: 27.3
+      value: 17.25
       objectReference: {fileID: 0}
     - target: {fileID: 4283340681842890460, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
       propertyPath: m_IsActive
@@ -534,7 +538,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6107973133126365935, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
       propertyPath: m_fontSize
-      value: 27.25
+      value: 17.35
       objectReference: {fileID: 0}
     - target: {fileID: 6119140133006686388, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -646,7 +650,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9076999537021980385, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
       propertyPath: m_fontSize
-      value: 27.3
+      value: 16.4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -1286,15 +1290,28 @@ MonoBehaviour:
   quotaIncreasePerDay: 250
   escapeDuration: 30
   exitMarker: {fileID: 2115824035}
-  dayText: {fileID: 0}
-  timeText: {fileID: 0}
-  quotaText: {fileID: 0}
-  objectiveText: {fileID: 0}
-  shopPanel: {fileID: 0}
-  shopTitleText: {fileID: 0}
-  shopSummaryText: {fileID: 0}
-  continueButton: {fileID: 0}
-  menuUI: {fileID: 1839158913}
+  dayText: {fileID: 3000003100}
+  timeText: {fileID: 3000003101}
+  quotaText: {fileID: 3000003102}
+  objectiveText: {fileID: 3000003103}
+  dayPrefix: 'Day '
+  quotaMetMessage: QUOTA MET - HEAD TO THE EXIT!
+  escapeMessage: GET TO THE EXIT!
+  shopPanel: {fileID: 3000003104}
+  shopTitleText: {fileID: 3000003105}
+  shopSummaryText: {fileID: 3000003106}
+  continueButton: {fileID: 3000003107}
+  timeUpgradeButton: {fileID: 3000003200}
+  speedUpgradeButton: {fileID: 3000003201}
+  extraButton: {fileID: 3000003202}
+  maxUpgradeLevel: 5
+  timeUpgradeBaseCost: 300
+  speedUpgradeBaseCost: 300
+  upgradeCostGrowth: 1.5
+  dayTimeBonusPerLevel: 15
+  speedBonusPerLevel: 0.1
+  timeUpgradeTitle: Longer Days
+  speedUpgradeTitle: Faster Runner
 --- !u!4 &440742723
 Transform:
   m_ObjectHideFlags: 0
@@ -69975,6 +69992,121 @@ MonoBehaviour:
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 23800000, guid: 69d338a78b666fa4cbbb3ac71d8ca9f6, type: 2}
   m_BuildHeightMesh: 0
+--- !u!114 &3000003100 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8946707558002753281, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
+  m_PrefabInstance: {fileID: 160015713}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &3000003101 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1782928791887257927, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
+  m_PrefabInstance: {fileID: 160015713}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &3000003102 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1932407763226262787, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
+  m_PrefabInstance: {fileID: 160015713}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &3000003103 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4045058573984466264, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
+  m_PrefabInstance: {fileID: 160015713}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!1 &3000003104 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1598379215607834548, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
+  m_PrefabInstance: {fileID: 160015713}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3000003105 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7573329057354276224, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
+  m_PrefabInstance: {fileID: 160015713}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &3000003106 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7500610603580068556, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
+  m_PrefabInstance: {fileID: 160015713}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &3000003107 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4210051967166495559, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
+  m_PrefabInstance: {fileID: 160015713}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &3000003200 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8799376111657792393, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
+  m_PrefabInstance: {fileID: 160015713}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &3000003201 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8505934299928539000, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
+  m_PrefabInstance: {fileID: 160015713}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &3000003202 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6085459936510426678, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
+  m_PrefabInstance: {fileID: 160015713}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

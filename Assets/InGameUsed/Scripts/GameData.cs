@@ -13,14 +13,13 @@ public static class GameData
     public static int atmsBroken = 0;
     public static int currentDay = 1;          // used by DayManager
 
-
     // ---- Shop upgrades (bought between days, reset on restart) ----
-    public const float DayTimeBonusPerLevel = 15f;   // +15 seconds per level
-    public const float SpeedBonusPerLevel = 0.10f;   // +10% move speed per level
+    public static float dayTimeBonusPerLevel = 15f;   // +seconds per level (configurable via DayManager)
+    public static float speedBonusPerLevel = 0.10f;   // +move speed multiplier per level (configurable via DayManager)
     public static int dayTimeLevel = 0;
     public static int speedLevel = 0;
-    public static float DayTimeBonus => dayTimeLevel * DayTimeBonusPerLevel;
-    public static float SpeedMultiplier => 1f + speedLevel * SpeedBonusPerLevel;
+    public static float DayTimeBonus => dayTimeLevel * dayTimeBonusPerLevel;
+    public static float SpeedMultiplier => 1f + speedLevel * speedBonusPerLevel;
 
 
     public static int maxLives = 3;
