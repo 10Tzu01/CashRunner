@@ -23,6 +23,24 @@ public class DayManager : MonoBehaviour
     [Tooltip("Optional: a CHILD object (beam, arrow, glow) shown only while the exit is open (quota met, or escape phase). Do not use the trigger object itself.")]
     public GameObject exitMarker;
 
+    [Header("Day Light Cycle")]
+    public Light sunLight;
+    public float sunYaw = -30f;
+    public float startPitch = 15f;
+    public float endPitch = 172f;
+    public Gradient sunColor = CreateDefaultSunGradient();
+    public AnimationCurve sunIntensity = new AnimationCurve(
+        new Keyframe(0f, 0.7f),
+        new Keyframe(0.5f, 1.2f),
+        new Keyframe(0.88f, 0.85f),
+        new Keyframe(1f, 0.35f)
+    );
+    public AnimationCurve ambientIntensity = new AnimationCurve(
+        new Keyframe(0f, 0.75f),
+        new Keyframe(0.5f, 1.0f),
+        new Keyframe(1f, 0.45f)
+    );
+
     [Header("HUD (assign from Canvas/Data)")]
     public TextMeshProUGUI dayText;
     public TextMeshProUGUI timeText;
@@ -57,6 +75,7 @@ public class DayManager : MonoBehaviour
     public string speedUpgradeTitle = "Faster Runner";
 
     private float timeLeft;
+    private float currentDayTotalDuration = 180f;
     private float escapeTimeLeft;
     private bool escaping;
     private bool exitOpen;
@@ -89,6 +108,7 @@ public class DayManager : MonoBehaviour
     private void Update()
     {
         UpdateHUD();
+        UpdateDayLight();
 
         if (!dayActive || GameData.GamePause) return;   // waits while main menu / pause / shop is open
         if (GameData.playerLives <= 0) { dayActive = false; escaping = false; return; }
@@ -120,11 +140,13 @@ public class DayManager : MonoBehaviour
 
     private void StartDay()
     {
-        timeLeft = dayDuration + GameData.DayTimeBonus;
+        currentDayTotalDuration = Mathf.Max(1f, dayDuration + GameData.DayTimeBonus);
+        timeLeft = currentDayTotalDuration;
         dayStartScore = GameData.playerScore;
         dayActive = true;
         escaping = false;
         SetExitOpen(false);
+        UpdateDayLight();
 
         // clean slate for the cops each morning
         GameData.wantedTimeLeft = 0f;
@@ -274,5 +296,41 @@ public class DayManager : MonoBehaviour
             else
                 objectiveText.text = "";
         }
+    }
+
+    private void UpdateDayLight()
+    {
+        if (sunLight == null) return;
+
+        float progress = escaping ? 1f : Mathf.Clamp01(1f - (timeLeft / currentDayTotalDuration));
+        float pitch = Mathf.Lerp(startPitch, endPitch, progress);
+        sunLight.transform.rotation = Quaternion.Euler(pitch, sunYaw, 0f);
+
+        if (sunColor != null)
+            sunLight.color = sunColor.Evaluate(progress);
+        if (sunIntensity != null && sunIntensity.length > 0)
+            sunLight.intensity = sunIntensity.Evaluate(progress);
+        if (ambientIntensity != null && ambientIntensity.length > 0)
+            RenderSettings.ambientIntensity = ambientIntensity.Evaluate(progress);
+    }
+
+    private static Gradient CreateDefaultSunGradient()
+    {
+        var g = new Gradient();
+        g.SetKeys(
+            new[]
+            {
+                new GradientColorKey(new Color(1.00f, 0.78f, 0.55f), 0.00f), // morning
+                new GradientColorKey(new Color(1.00f, 0.96f, 0.88f), 0.50f), // noon
+                new GradientColorKey(new Color(1.00f, 0.58f, 0.30f), 0.88f), // sunset
+                new GradientColorKey(new Color(0.45f, 0.50f, 0.75f), 1.00f), // dusk
+            },
+            new[]
+            {
+                new GradientAlphaKey(1f, 0f),
+                new GradientAlphaKey(1f, 1f),
+            }
+        );
+        return g;
     }
 }
