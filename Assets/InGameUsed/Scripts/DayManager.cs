@@ -67,17 +67,18 @@ public class DayManager : MonoBehaviour
     [Header("Shop Upgrades (assign from Canvas/ShopPanel)")]
     public Button timeUpgradeButton;     // +seconds on every day
     public Button speedUpgradeButton;    // +% player speed
-    [Tooltip("Placeholder button: does nothing yet. Hook it up in the Inspector or add code for it later.")]
-    public Button extraButton;
+    public Button extraButton;           // +1 life point (up to maxLives)
     public int maxUpgradeLevel = 5;
     public int timeUpgradeBaseCost = 300;
     public int speedUpgradeBaseCost = 300;
+    public int lifeCost = 300;
     [Tooltip("Each level costs this many times more than the previous one.")]
     public float upgradeCostGrowth = 1.5f;
     public float dayTimeBonusPerLevel = 15f;
     public float speedBonusPerLevel = 0.10f;
     public string timeUpgradeTitle = "Longer Days";
     public string speedUpgradeTitle = "Faster Runner";
+    public string lifeUpgradeTitle = "Extra Life";
 
     private float timeLeft;
     private float currentDayTotalDuration = 180f;
@@ -104,6 +105,7 @@ public class DayManager : MonoBehaviour
     {
         if (timeUpgradeButton != null) timeUpgradeButton.onClick.AddListener(BuyTimeUpgrade);
         if (speedUpgradeButton != null) speedUpgradeButton.onClick.AddListener(BuySpeedUpgrade);
+        if (extraButton != null) extraButton.onClick.AddListener(BuyLife);
         if (continueButton != null) continueButton.onClick.AddListener(ContinueToNextDay);
 
         if (shopPanel != null) shopPanel.SetActive(false);
@@ -235,6 +237,16 @@ public class DayManager : MonoBehaviour
     public void BuyTimeUpgrade()  { TryBuy(ref GameData.dayTimeLevel, timeUpgradeBaseCost); }
     public void BuySpeedUpgrade() { TryBuy(ref GameData.speedLevel, speedUpgradeBaseCost); }
 
+    public void BuyLife()
+    {
+        if (!shopOpen || GameData.playerLives >= GameData.maxLives) return;
+        if (GameData.playerPoint < lifeCost) return;
+
+        GameData.playerPoint -= lifeCost;
+        GameData.playerLives = Mathf.Min(GameData.maxLives, GameData.playerLives + 1);
+        RefreshShop();
+    }
+
     private void TryBuy(ref int level, int baseCost)
     {
         if (!shopOpen || level >= maxUpgradeLevel) return;
@@ -263,6 +275,21 @@ public class DayManager : MonoBehaviour
             $"{speedUpgradeTitle} (+{speedBonusPerLevel * 100f:0}%)",
             GameData.speedLevel,
             speedUpgradeBaseCost);
+
+        RefreshLifeButton();
+    }
+
+    private void RefreshLifeButton()
+    {
+        if (!extraButton) return;
+        bool full = GameData.playerLives >= GameData.maxLives;
+
+        var label = extraButton.GetComponentInChildren<TextMeshProUGUI>();
+        if (label)
+            label.text = full ? $"{lifeUpgradeTitle}\nFULL ({GameData.playerLives}/{GameData.maxLives})"
+                              : $"{lifeUpgradeTitle} (+1)\nLives {GameData.playerLives}/{GameData.maxLives}  -  {lifeCost} Pts";
+
+        extraButton.interactable = !full && GameData.playerPoint >= lifeCost;
     }
 
     private void RefreshUpgradeButton(Button button, string title, int level, int baseCost)
