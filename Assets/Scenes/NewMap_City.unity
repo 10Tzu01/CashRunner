@@ -562,7 +562,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6477117910179952769, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6911719916258003759, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
       propertyPath: m_fontSize
@@ -1420,17 +1420,25 @@ MonoBehaviour:
   shopTitleText: {fileID: 3000003105}
   shopSummaryText: {fileID: 3000003106}
   continueButton: {fileID: 3000003107}
+<<<<<<< Updated upstream
   timeUpgradeButton: {fileID: 3000003200}
   speedUpgradeButton: {fileID: 3000003201}
   extraButton: {fileID: 3000003202}
+=======
+  timeUpgradeButton: {fileID: 1385227232}
+  speedUpgradeButton: {fileID: 496539854}
+  extraButton: {fileID: 609239522}
+>>>>>>> Stashed changes
   maxUpgradeLevel: 5
   timeUpgradeBaseCost: 300
   speedUpgradeBaseCost: 300
+  lifeCost: 300
   upgradeCostGrowth: 1.5
   dayTimeBonusPerLevel: 15
   speedBonusPerLevel: 0.1
   timeUpgradeTitle: Longer Days
   speedUpgradeTitle: Faster Runner
+  lifeUpgradeTitle: Extra Life
 --- !u!4 &440742723
 Transform:
   m_ObjectHideFlags: 0
@@ -1451,6 +1459,28 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5411121581673215600, guid: c791739004af48944ab17953329d30a5, type: 3}
   m_PrefabInstance: {fileID: 2058888746}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &496539854 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8505934299928539000, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
+  m_PrefabInstance: {fileID: 160015713}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &609239522 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6085459936510426678, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
+  m_PrefabInstance: {fileID: 160015713}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1001 &625753628
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2993,6 +3023,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1309521096}
   m_CullTransparentMesh: 1
+--- !u!114 &1385227232 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8799376111657792393, guid: daa0b54674fb0cd42b0c2560c9df696f, type: 3}
+  m_PrefabInstance: {fileID: 160015713}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!4 &1449633109 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5411121581673215600, guid: c791739004af48944ab17953329d30a5, type: 3}
