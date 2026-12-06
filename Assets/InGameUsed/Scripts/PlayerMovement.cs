@@ -18,6 +18,10 @@ public class PlayerMovement : MonoBehaviour
     public bool faceCameraDirection = true;  // true = Fortnite style
     public float turnSpeed = 12f;
 
+    [Header("Animation")]
+    public Animator anim;
+    public float moveAnimThreshold = 0.15f;
+
     private CharacterController controller;
     private Vector3 horizontalVelocity;
     private float verticalVelocity;
@@ -25,6 +29,10 @@ public class PlayerMovement : MonoBehaviour
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
+        if (anim == null)
+            anim = GetComponentInChildren<Animator>();
+        if (anim != null)
+            anim.applyRootMotion = false;
         if (cameraTransform == null && Camera.main != null)
             cameraTransform = Camera.main.transform;
     }
@@ -71,6 +79,8 @@ public class PlayerMovement : MonoBehaviour
         Vector3 velocity = horizontalVelocity + Vector3.up * verticalVelocity;
         controller.Move(velocity * Time.deltaTime);
 
+        UpdateAnimation(input.sqrMagnitude > 0.01f, sprint);
+
         // ---- Rotate player ----
         if (faceCameraDirection)
         {
@@ -81,6 +91,19 @@ public class PlayerMovement : MonoBehaviour
         {
             RotateTowards(moveDir);
         }
+    }
+
+    private void UpdateAnimation(bool hasInput, bool sprinting)
+    {
+        if (anim == null) return;
+
+        bool isMoving = hasInput && horizontalVelocity.magnitude > moveAnimThreshold;
+        bool running = isMoving && sprinting;
+        bool walking = isMoving && !sprinting;
+
+        anim.SetBool("isIdle", !isMoving);
+        anim.SetBool("isWalking", walking);
+        anim.SetBool("isRunning", running);
     }
 
     private void RotateTowards(Vector3 direction)
