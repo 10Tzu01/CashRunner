@@ -1,26 +1,44 @@
-using System.Collections;
-using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class AudioToggle : MonoBehaviour
 {
-    [Header("Music Settings UI")]
-    public Toggle musicToggle;
+    [SerializeField] private Toggle musicToggle;
+    [SerializeField] private VolumeController volumeController;
+    //[SerializeField] private TMP_Text labelText; // Optional
 
-    void Start()
+    private void OnEnable()
     {
-        if (musicToggle != null)
-        {
-            // Set the initial checkbox state to match GameData
-            musicToggle.isOn = GameData.isMusicOn;
-        }
+        if (musicToggle == null || volumeController == null) return;
+
+        bool isMusicOn = volumeController.IsMusicOn;
+
+        // Sync checkbox without firing OnToggleChanged during setup
+        musicToggle.SetIsOnWithoutNotify(isMusicOn);
+        //UpdateLabelVisual(isMusicOn);
+
+        musicToggle.onValueChanged.AddListener(OnToggleChanged);
     }
 
-    // Called when the UI Toggle is clicked
-    public void OnMusicToggleChanged(bool isOn)
+    private void OnDisable()
     {
-        GameData.isMusicOn = isOn;
-        Debug.Log("Music is now: " + (GameData.isMusicOn ? "ON" : "OFF"));
+        if (musicToggle == null) return;
+        musicToggle.onValueChanged.RemoveListener(OnToggleChanged);
     }
+
+    private void OnToggleChanged(bool isOn)
+    {
+        volumeController.SetMusicEnabled(isOn);
+        //UpdateLabelVisual(isOn);
+    }
+
+    //private void UpdateLabelVisual(bool isOn)
+    //{
+    //    if (labelText == null) return;
+
+    //    // Optional: strikethrough or dim when muted
+    //    labelText.fontStyle = isOn ? FontStyles.Normal : FontStyles.Strikethrough;
+    //    labelText.alpha = isOn ? 1.0f : 0.5f;
+    //}
 }

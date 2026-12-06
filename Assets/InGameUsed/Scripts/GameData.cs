@@ -7,7 +7,6 @@ public static class GameData
     public static int playerScore = 0;         // multiplied by day multiplier (1x, 1.3x, 1.6x, ...)
     public static float scoreMultiplierPerDay = 0.3f;
     public static string playerName = "Player 1";
-    public static float masterVolume = 0.8f;
     public static bool isMusicOn = true;
     public static bool GamePause = false;
     public static bool isRobbing = false;
