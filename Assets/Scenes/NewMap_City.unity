@@ -1584,7 +1584,7 @@ MonoBehaviour:
   copSpawner: {fileID: 3000007000}
   escapeDuration: 30
   exitMarker: {fileID: 2115824035}
-  sunLight: {fileID: 0}
+  sunLight: {fileID: 832437984}
   sunYaw: -30
   startPitch: 15
   endPitch: 172
