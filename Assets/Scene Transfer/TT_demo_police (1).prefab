@@ -368,6 +368,10 @@ MonoBehaviour:
       m_Calls: []
   turnSpeed: 360
   agentAcceleration: 20
+  useAvoidance: 1
+  basePriority: 50
+  spotSlotSpacing: 1.5
+  spotSnapDistance: 2
   atmResponseRadius: 50
   investigateSpeed: 4
   investigateArriveDistance: 2.5
@@ -377,6 +381,12 @@ MonoBehaviour:
   anim: {fileID: 0}
   movementThreshold: 0.1
   animationDampTime: 0.1
+  attackTrigger: attack
+  attackDuration: 0.85
+  attackHitDelay: 0.25
+  bonkEffectPrefab: {fileID: 8359709521713077419, guid: 7825e6f152f09e14e9545110eedee274, type: 3}
+  bonkOffset: {x: 0, y: 1.5, z: 0}
+  bonkLifetime: 2
   forceWanted: 0
   debugLogs: 1
   statusLogInterval: 1

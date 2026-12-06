@@ -69,6 +69,11 @@ public class CopAIWithAnimation : MonoBehaviour
     public float attackDuration = 0.85f;
     public float attackHitDelay = 0.25f;
 
+    [Header("Hit VFX")]
+    public GameObject bonkEffectPrefab;
+    public Vector3 bonkOffset = new Vector3(0f, 1.5f, 0f);
+    public float bonkLifetime = 2f;
+
     [Header("Testing")]
     public bool forceWanted = false;
 
@@ -776,6 +781,7 @@ public class CopAIWithAnimation : MonoBehaviour
             {
                 attackHitPending = false;
                 GameData.LoseLife(1);
+                SpawnBonkVfx();
                 Log($"HIT the player! Lives left: {GameData.playerLives}");
                 onCaughtPlayer?.Invoke();
             }
@@ -785,6 +791,16 @@ public class CopAIWithAnimation : MonoBehaviour
             agent.isStopped = false;
 
         return true;
+    }
+
+    private void SpawnBonkVfx()
+    {
+        if (bonkEffectPrefab == null || player == null)
+            return;
+
+        GameObject vfx = Instantiate(bonkEffectPrefab, player.position + bonkOffset, Quaternion.identity);
+        if (bonkLifetime > 0f)
+            Destroy(vfx, bonkLifetime);
     }
 
     // ---------- Collision handling ----------
