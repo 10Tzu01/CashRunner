@@ -619,10 +619,10 @@ Animator:
   m_GameObject: {fileID: 4596569358702096970}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: eb062aa776e44954d94c4c2f76ebc148, type: 3}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: e06aa165f9f3ffb4faae1b4b9efe99a5, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
-  m_ApplyRootMotion: 1
+  m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
@@ -676,6 +676,8 @@ MonoBehaviour:
   acceleration: 12
   faceCameraDirection: 1
   turnSpeed: 12
+  anim: {fileID: 0}
+  moveAnimThreshold: 0.15
 --- !u!1 &4624282688157478502
 GameObject:
   m_ObjectHideFlags: 0

@@ -64,6 +64,16 @@ public class CopAIWithAnimation : MonoBehaviour
     public float movementThreshold = 0.1f;
     public float animationDampTime = 0.1f;
 
+    [Header("Attack")]
+    public string attackTrigger = "attack";
+    public float attackDuration = 0.85f;
+    public float attackHitDelay = 0.25f;
+
+    [Header("Hit VFX")]
+    public GameObject bonkEffectPrefab;
+    public Vector3 bonkOffset = new Vector3(0f, 1.5f, 0f);
+    public float bonkLifetime = 2f;
+
     [Header("Testing")]
     public bool forceWanted = false;
 
@@ -88,6 +98,9 @@ public class CopAIWithAnimation : MonoBehaviour
     private bool waiting;
     private float waitTimer;
     private float nextCatchTime;
+    private float attackTimer;
+    private float attackHitTimer;
+    private bool attackHitPending;
     private Vector3 lastKnownPos;
     private Vector3 investigatePos;
     private bool arrivedAtAtm;
@@ -269,6 +282,7 @@ public class CopAIWithAnimation : MonoBehaviour
 
         bool isMoving =
             !GameData.GamePause &&
+            attackTimer <= 0f &&
             !agent.isStopped &&
             velocity.magnitude > movementThreshold;
 
@@ -278,7 +292,7 @@ public class CopAIWithAnimation : MonoBehaviour
 
         anim.SetBool("isWalking", walking);
         anim.SetBool("isRunning", running);
-        anim.SetBool("isIdle", !isMoving);
+        anim.SetBool("isIdle", !isMoving && attackTimer <= 0f);
     }
 
     // ---------- Routes ----------
@@ -426,6 +440,9 @@ public class CopAIWithAnimation : MonoBehaviour
             return;
 
         GameData.Tick();
+
+        if (UpdateAttack())
+            return;
 
         bool sees = CanSeePlayer();
 
@@ -720,14 +737,70 @@ public class CopAIWithAnimation : MonoBehaviour
             Time.time >= nextCatchTime &&
             IsTouchingPlayer())
         {
-            nextCatchTime = Time.time + catchCooldown;
-
-            GameData.LoseLife(1);
-
-            Log($"HIT the player! Lives left: {GameData.playerLives}");
-
-            onCaughtPlayer?.Invoke();
+            StartAttack();
         }
+    }
+
+    private void StartAttack()
+    {
+        nextCatchTime = Time.time + catchCooldown;
+        attackTimer = Mathf.Max(0.1f, attackDuration);
+        attackHitTimer = Mathf.Clamp(attackHitDelay, 0f, attackTimer);
+        attackHitPending = true;
+
+        agent.isStopped = true;
+        agent.velocity = Vector3.zero;
+
+        if (anim != null && !string.IsNullOrEmpty(attackTrigger))
+            anim.SetTrigger(attackTrigger);
+    }
+
+    private bool UpdateAttack()
+    {
+        if (attackTimer <= 0f)
+            return false;
+
+        attackTimer -= Time.deltaTime;
+        agent.isStopped = true;
+
+        if (player != null)
+        {
+            Vector3 toPlayer = player.position - transform.position;
+            toPlayer.y = 0f;
+            if (toPlayer.sqrMagnitude > 0.001f)
+            {
+                Quaternion targetRot = Quaternion.LookRotation(toPlayer);
+                transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRot, turnSpeed * Time.deltaTime);
+            }
+        }
+
+        if (attackHitPending)
+        {
+            attackHitTimer -= Time.deltaTime;
+            if (attackHitTimer <= 0f)
+            {
+                attackHitPending = false;
+                GameData.LoseLife(1);
+                SpawnBonkVfx();
+                Log($"HIT the player! Lives left: {GameData.playerLives}");
+                onCaughtPlayer?.Invoke();
+            }
+        }
+
+        if (attackTimer <= 0f)
+            agent.isStopped = false;
+
+        return true;
+    }
+
+    private void SpawnBonkVfx()
+    {
+        if (bonkEffectPrefab == null || player == null)
+            return;
+
+        GameObject vfx = Instantiate(bonkEffectPrefab, player.position + bonkOffset, Quaternion.identity);
+        if (bonkLifetime > 0f)
+            Destroy(vfx, bonkLifetime);
     }
 
     // ---------- Collision handling ----------
