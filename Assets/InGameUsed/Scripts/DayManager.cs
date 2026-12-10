@@ -46,6 +46,11 @@ public class DayManager : MonoBehaviour
         new Keyframe(1f, 0.45f)
     );
 
+    [Header("Street Lights")]
+    [Tooltip("Day progress (0 = morning, 0.5 = noon, 0.7 = evening) when street lights turn on.")]
+    [Range(0f, 1f)] public float streetLightsOnProgress = 0.65f;
+    public static bool StreetLightsOn { get; private set; }
+
     [Header("HUD (assign from Canvas/Data)")]
     public TextMeshProUGUI dayText;
     public TextMeshProUGUI timeText;
@@ -336,9 +341,11 @@ public class DayManager : MonoBehaviour
 
     private void UpdateDayLight()
     {
+        float progress = escaping ? 1f : Mathf.Clamp01(1f - (timeLeft / currentDayTotalDuration));
+        StreetLightsOn = progress >= streetLightsOnProgress;
+
         if (sunLight == null) return;
 
-        float progress = escaping ? 1f : Mathf.Clamp01(1f - (timeLeft / currentDayTotalDuration));
         float pitch = Mathf.Lerp(startPitch, endPitch, progress);
         sunLight.transform.rotation = Quaternion.Euler(pitch, sunYaw, 0f);
 
