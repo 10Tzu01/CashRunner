@@ -18,20 +18,11 @@ public class MenuManager : MonoBehaviour
     public GameObject pauseBlurVolumeRestart;
 
 
-    private static bool skipMainMenuOnce = false;
     private bool isGameOver = false;
 
     void Start()
     {
-        if (skipMainMenuOnce)
-        {
-            skipMainMenuOnce = false;
-            StartGame();               // straight back into the game
-        }
-        else
-        {
-            OpenMainMenu();
-        }
+        StartGame();
     }
 
     void Update()
@@ -43,9 +34,6 @@ public class MenuManager : MonoBehaviour
             return;
         }
         if (isGameOver) return;        // no pause key on the game over screen
-
-        // Press 9 only works while playing (not on the start menu)
-        if (mainMenuPanel.activeSelf) return;
 
         Keyboard kb = Keyboard.current;
         if (kb != null && kb.digit9Key.wasPressedThisFrame)
@@ -132,13 +120,18 @@ public class MenuManager : MonoBehaviour
         pauseBlurVolumeRestart.SetActive(true);
     }
 
-    public void RestartGame()         
+    public void RestartGame()
     {
-        pauseBlurVolumeRestart.SetActive(false);
+        if (pauseBlurVolumeRestart)
+            pauseBlurVolumeRestart.SetActive(false);
+
         GameData.ResetData();
-        skipMainMenuOnce = true;
+
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+
+        SceneManager.LoadScene(
+            SceneManager.GetActiveScene().buildIndex
+        );
     }
 
     // ---------- Quit ----------
