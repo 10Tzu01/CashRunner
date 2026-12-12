@@ -74,6 +74,11 @@ public class CopAIWithAnimation : MonoBehaviour
     public Vector3 bonkOffset = new Vector3(0f, 1.5f, 0f);
     public float bonkLifetime = 2f;
 
+    [Header("Hit SFX")]
+    public AudioClip hitSfx;
+    public AudioSource hitAudioSource;
+    [Range(0f, 1f)] public float hitSfxVolume = 1f;
+
     [Header("Testing")]
     public bool forceWanted = false;
 
@@ -782,6 +787,7 @@ public class CopAIWithAnimation : MonoBehaviour
                 attackHitPending = false;
                 GameData.LoseLife(1);
                 SpawnBonkVfx();
+                PlayHitSfx();
                 Log($"HIT the player! Lives left: {GameData.playerLives}");
                 onCaughtPlayer?.Invoke();
             }
@@ -801,6 +807,18 @@ public class CopAIWithAnimation : MonoBehaviour
         GameObject vfx = Instantiate(bonkEffectPrefab, player.position + bonkOffset, Quaternion.identity);
         if (bonkLifetime > 0f)
             Destroy(vfx, bonkLifetime);
+    }
+
+    private void PlayHitSfx()
+    {
+        if (hitSfx == null)
+            return;
+
+        float vol = Mathf.Clamp01(hitSfxVolume);
+        if (hitAudioSource != null)
+            hitAudioSource.PlayOneShot(hitSfx, vol);
+        else
+            AudioSource.PlayClipAtPoint(hitSfx, transform.position, vol);
     }
 
     // ---------- Collision handling ----------
