@@ -79,6 +79,12 @@ public class CopAIWithAnimation : MonoBehaviour
     public AudioSource hitAudioSource;
     [Range(0f, 1f)] public float hitSfxVolume = 1f;
 
+    [Header("Police Chase SFX")]
+    public AudioClip chaseSfx;
+    public AudioSource chaseAudioSource;
+    [Range(0f, 1f)]
+    public float chaseSfxVolume = 1f;
+
     [Header("Testing")]
     public bool forceWanted = false;
 
@@ -89,6 +95,9 @@ public class CopAIWithAnimation : MonoBehaviour
     [Header("Debug (read only)")]
     [SerializeField] private State state = State.Patrol;
     [SerializeField] private float lostTimer;
+
+    [Header("Music")]
+    public BackgroundMusic backgroundMusic;
 
     private NavMeshAgent agent;
     private Collider copCollider;
@@ -412,6 +421,9 @@ public class CopAIWithAnimation : MonoBehaviour
         agent.isStopped = false;
         agent.updateRotation = true;   // chase / look-around may have turned it off
 
+        if (backgroundMusic != null)
+            backgroundMusic.PlayNormalMusic();
+
         SetPatrolDestination();
 
         Log($"-> PATROL (was {previous}): {reason}. " +
@@ -675,6 +687,8 @@ public class CopAIWithAnimation : MonoBehaviour
         waiting = false;
         lostTimer = 0f;
 
+        PlayChaseSfx();
+
         // a chasing cop no longer occupies a patrol / ATM spot
         ReleaseSpot();
 
@@ -682,6 +696,9 @@ public class CopAIWithAnimation : MonoBehaviour
         agent.updateRotation = true;
         agent.isStopped = false;
         agent.speed = chaseSpeed;
+
+        if (backgroundMusic != null)
+            backgroundMusic.PlayChaseMusic();
 
         if (sees)
             lastKnownPos = player.position;
@@ -698,6 +715,7 @@ public class CopAIWithAnimation : MonoBehaviour
         if (!Wanted)
         {
             ResumePatrol("wanted timer ran out");
+
             return;
         }
 
@@ -1061,5 +1079,20 @@ public class CopAIWithAnimation : MonoBehaviour
         }
 
         Gizmos.DrawLine(eye, prev);
+    }
+
+    private void PlayChaseSfx()
+    {
+        if (chaseSfx == null)
+            return;
+
+        if (chaseAudioSource != null)
+            chaseAudioSource.PlayOneShot(chaseSfx, chaseSfxVolume);
+        else
+            AudioSource.PlayClipAtPoint(
+                chaseSfx,
+                transform.position,
+                chaseSfxVolume
+            );
     }
 }

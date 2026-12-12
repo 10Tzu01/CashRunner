@@ -17,6 +17,13 @@ public class MenuManager : MonoBehaviour
     public TextMeshProUGUI restartScoreText;
     public GameObject pauseBlurVolumeRestart;
 
+    [Header("Gameplay UI")]
+    public GameObject pressEText;
+    public GameObject atmCdText;
+
+    [Header("Tutorial")]
+    public GameObject tutorialPanel;
+
 
     private bool isGameOver = false;
 
@@ -59,9 +66,25 @@ public class MenuManager : MonoBehaviour
     public void StartGame()
     {
         if (restartMenuPanel) restartMenuPanel.SetActive(false);
+
         mainMenuPanel.SetActive(false);
         settingsMenuPanel.SetActive(false);
         pauseMenuPanel.SetActive(false);
+
+        // Show tutorial first
+        if (tutorialPanel)
+            tutorialPanel.SetActive(true);
+
+        // Keep gameplay paused
+        Pause(true);
+    }
+
+    public void CloseTutorial()
+    {
+        if (tutorialPanel)
+            tutorialPanel.SetActive(false);
+
+        // Now allow gameplay
         Pause(false);
     }
 
@@ -92,6 +115,8 @@ public class MenuManager : MonoBehaviour
         pauseMenuPanel.SetActive(true);
         Pause(true);
         pauseBlurVolume.SetActive(true);
+        if (pressEText) pressEText.SetActive(false);
+        if (atmCdText) atmCdText.SetActive(false);
     }
 
     public void ClosePauseMenu()       
@@ -118,6 +143,9 @@ public class MenuManager : MonoBehaviour
 
         Pause(true);
         pauseBlurVolumeRestart.SetActive(true);
+
+        if (pressEText) pressEText.SetActive(false);
+        if (atmCdText) atmCdText.SetActive(false);
     }
 
     public void RestartGame()

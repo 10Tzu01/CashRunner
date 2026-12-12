@@ -36,8 +36,8 @@ public class LoadingScreenManager : MonoBehaviour
 
             if (loadingText != null)
                 loadingText.text =
-                    "Loading... " +
-                    Mathf.RoundToInt(progress * 100) + "%";
+                    "Loading... ";
+                    //Mathf.RoundToInt(progress * 100) + "%";
 
             yield return null;
         }

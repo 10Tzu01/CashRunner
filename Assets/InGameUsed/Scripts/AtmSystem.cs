@@ -39,6 +39,12 @@ public class AtmSystem : MonoBehaviour
     [Header("Debug")]
     public bool debugLogs = true;
 
+    [Header("ATM break SFX")]
+    public AudioClip ATMSfx;
+    public AudioSource ATMAudioSource;
+    [Range(0f, 1f)]
+    public float ATMSfxVolume = 1f;
+
     private bool playerInside;
     private bool isSpawning;
     private bool holding;
@@ -172,6 +178,9 @@ public class AtmSystem : MonoBehaviour
                 {
                     cooldownText.gameObject.SetActive(true);
                 }
+
+                PlayATMSfx(); // Play sound
+
                 GameData.AddCash(scorePerRob);
                 ShowReward();
                 GameData.atmsBroken++;
@@ -291,5 +300,20 @@ public class AtmSystem : MonoBehaviour
         isSpawning = false;
         GameData.isRobbing = false;
         Log("Done spewing cash. Player is no longer robbing. ATM on cooldown.");
+    }
+
+    private void PlayATMSfx()
+    {
+        if (ATMSfx == null)
+            return;
+
+        if (ATMAudioSource != null)
+            ATMAudioSource.PlayOneShot(ATMSfx, ATMSfxVolume);
+        else
+            AudioSource.PlayClipAtPoint(
+                ATMSfx,
+                transform.position,
+                ATMSfxVolume
+            );
     }
 }

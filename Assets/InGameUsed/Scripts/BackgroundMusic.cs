@@ -3,7 +3,12 @@ using UnityEngine;
 
 public class BackgroundMusic : MonoBehaviour
 {
+    [Header("Music")]
+    public AudioClip normalMusic;
+    public AudioClip chaseMusic;
+
     private AudioSource audioSource;
+    private bool isChaseMusicPlaying;
 
     private void Start()
     {
@@ -23,6 +28,37 @@ public class BackgroundMusic : MonoBehaviour
 
         VolumeController.Instance.RegisterMusic(audioSource);
 
+        PlayNormalMusic();
+    }
+
+    public void PlayNormalMusic()
+    {
+        if (normalMusic == null)
+            return;
+
+        SwitchMusic(normalMusic, false);
+    }
+
+    public void PlayChaseMusic()
+    {
+        if (chaseMusic == null)
+            return;
+
+        SwitchMusic(chaseMusic, true);
+    }
+
+    private void SwitchMusic(AudioClip clip, bool isChase)
+    {
+        if (audioSource == null || clip == null)
+            return;
+
+        if (audioSource.clip == clip && audioSource.isPlaying)
+            return;
+
+        isChaseMusicPlaying = isChase;
+
+        audioSource.clip = clip;
+        audioSource.loop = true;
         audioSource.Play();
     }
 
