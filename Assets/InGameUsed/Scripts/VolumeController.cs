@@ -1,22 +1,57 @@
+
 using UnityEngine;
 
 public class VolumeController : MonoBehaviour
 {
-    [Header("Music")]
-    [SerializeField] private AudioSource musicSource;
+    public static VolumeController Instance { get; private set; }
 
-    public bool IsMusicOn => musicSource != null && !musicSource.mute;
+    private const string MUSIC_KEY = "MusicEnabled";
 
-    public void SetMusicEnabled(bool isEnabled)
+    public bool IsMusicOn { get; private set; }
+
+    private AudioSource currentMusic;
+
+    private void Awake()
     {
-        if (musicSource == null) return;
-
-        musicSource.mute = !isEnabled;
-
-        // Ensure playback starts if Play On Awake was off or audio was paused
-        if (isEnabled && !musicSource.isPlaying)
+        if (Instance != null && Instance != this)
         {
-            musicSource.Play();
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+
+        IsMusicOn = PlayerPrefs.GetInt(MUSIC_KEY, 1) == 1;
+    }
+
+    public void SetMusicEnabled(bool enabled)
+    {
+        IsMusicOn = enabled;
+
+        PlayerPrefs.SetInt(MUSIC_KEY, enabled ? 1 : 0);
+        PlayerPrefs.Save();
+
+        ApplyMusicSetting();
+    }
+
+    public void RegisterMusic(AudioSource music)
+    {
+        currentMusic = music;
+        ApplyMusicSetting();
+    }
+
+    public void UnregisterMusic(AudioSource music)
+    {
+        if (currentMusic == music)
+            currentMusic = null;
+    }
+
+    private void ApplyMusicSetting()
+    {
+        if (currentMusic != null)
+        {
+            currentMusic.mute = !IsMusicOn;
         }
     }
 }
