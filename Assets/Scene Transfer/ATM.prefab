@@ -104,6 +104,9 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 51c41273df56d6a4492b841e5a5e2638, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 5722744963598648603}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 51c41273df56d6a4492b841e5a5e2638, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 3526051843692112825}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 51c41273df56d6a4492b841e5a5e2638, type: 3}
       insertIndex: -1
@@ -192,3 +195,26 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 51c41273df56d6a4492b841e5a5e2638, type: 3}
   m_PrefabInstance: {fileID: 5517634215084659099}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5722744963598648603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4635324162735647946}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f8a9b0c1d2e3456789abcdef0123456, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AtmBeacon
+  showBeam: 1
+  beamRadius: 0.35
+  beamHeight: 28
+  beamColor: {r: 0.15, g: 1, b: 0.35, a: 0.28}
+  showDollarIcon: 1
+  iconHeight: 5.5
+  bobAmplitude: 0.45
+  bobSpeed: 2
+  spinSpeed: 60
+  iconFontSize: 24
+  iconColor: {r: 0.25, g: 1, b: 0.45, a: 1}

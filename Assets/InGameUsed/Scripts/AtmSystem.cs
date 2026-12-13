@@ -54,6 +54,9 @@ public class AtmSystem : MonoBehaviour
     private float cooldownTimer;
     private float rewardTimer;
 
+    public bool IsReady => !hasBeenBreached && !isSpawning;
+    public float CooldownRemaining => hasBeenBreached ? Mathf.Max(0f, cooldownTimer) : 0f;
+
     private void Log(string msg)
     {
         if (debugLogs) Debug.Log($"[ATM] {msg}", this);

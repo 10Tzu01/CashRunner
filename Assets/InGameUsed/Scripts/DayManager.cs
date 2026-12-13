@@ -28,7 +28,12 @@ public class DayManager : MonoBehaviour
     [Tooltip("Optional: a CHILD object (beam, arrow, glow) shown only while the exit is open (quota met, or escape phase). Do not use the trigger object itself.")]
     public GameObject exitMarker;
 
+    [Header("Audio")]
+    public BackgroundMusic backgroundMusic;
+
     [Header("Day Light Cycle")]
+    [Tooltip("On = Night -> Day (street lights start on and turn off at sunrise). Off = Day -> Night.")]
+    public bool nightToDay = true;
     public Light sunLight;
     public float sunYaw = -30f;
     public float startPitch = 15f;
@@ -98,6 +103,8 @@ public class DayManager : MonoBehaviour
 
     public int Quota => baseQuota + (GameData.currentDay - 1) * quotaIncreasePerDay;
     public int DayEarned => GameData.playerPoint - dayStartCash;
+    public bool IsExitOpen => exitOpen;
+    public bool IsEscaping => escaping;
 
     private void Awake()
     {
@@ -108,6 +115,9 @@ public class DayManager : MonoBehaviour
 
     private void Start()
     {
+        if (backgroundMusic == null)
+            backgroundMusic = FindFirstObjectByType<BackgroundMusic>();
+
         if (timeUpgradeButton != null) timeUpgradeButton.onClick.AddListener(BuyTimeUpgrade);
         if (speedUpgradeButton != null) speedUpgradeButton.onClick.AddListener(BuySpeedUpgrade);
         if (extraButton != null) extraButton.onClick.AddListener(BuyLife);
@@ -162,13 +172,21 @@ public class DayManager : MonoBehaviour
         UpdateDayLight();
 
         // clean slate for the cops each morning
+        ClearWantedState();
+
+        if (backgroundMusic != null)
+            backgroundMusic.PlayNormalMusic();
+
+        if (copSpawner != null)
+            copSpawner.SpawnForDay(GameData.currentDay);
+    }
+
+    private void ClearWantedState()
+    {
         GameData.wantedTimeLeft = 0f;
         GameData.playerSpotted = false;
         GameData.hasLastKnown = false;
         GameData.isRobbing = false;
-
-        if (copSpawner != null)
-            copSpawner.SpawnForDay(GameData.currentDay);
     }
 
     private void BeginEscape()
@@ -189,6 +207,10 @@ public class DayManager : MonoBehaviour
         escaping = false;
         dayActive = false;
         SetExitOpen(false);
+        ClearWantedState();
+
+        if (backgroundMusic != null)
+            backgroundMusic.PlayNormalMusic();
 
         if (quotaMet) OpenShop();
         else FailDay($"Quota not met: {DayEarned}/{Quota}");
@@ -341,20 +363,21 @@ public class DayManager : MonoBehaviour
 
     private void UpdateDayLight()
     {
-        float progress = escaping ? 1f : Mathf.Clamp01(1f - (timeLeft / currentDayTotalDuration));
-        StreetLightsOn = progress >= streetLightsOnProgress;
+        float dayProgress = escaping ? 1f : Mathf.Clamp01(1f - (timeLeft / currentDayTotalDuration));
+        float lightTime = nightToDay ? (1f - dayProgress) : dayProgress;
+        StreetLightsOn = lightTime >= streetLightsOnProgress;
 
         if (sunLight == null) return;
 
-        float pitch = Mathf.Lerp(startPitch, endPitch, progress);
+        float pitch = Mathf.Lerp(startPitch, endPitch, lightTime);
         sunLight.transform.rotation = Quaternion.Euler(pitch, sunYaw, 0f);
 
         if (sunColor != null)
-            sunLight.color = sunColor.Evaluate(progress);
+            sunLight.color = sunColor.Evaluate(lightTime);
         if (sunIntensity != null && sunIntensity.length > 0)
-            sunLight.intensity = sunIntensity.Evaluate(progress);
+            sunLight.intensity = sunIntensity.Evaluate(lightTime);
         if (ambientIntensity != null && ambientIntensity.length > 0)
-            RenderSettings.ambientIntensity = ambientIntensity.Evaluate(progress);
+            RenderSettings.ambientIntensity = ambientIntensity.Evaluate(lightTime);
     }
 
     private static Gradient CreateDefaultSunGradient()
