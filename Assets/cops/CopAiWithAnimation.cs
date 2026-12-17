@@ -57,7 +57,7 @@ public class CopAIWithAnimation : MonoBehaviour
     public float investigateArriveDistance = 2.5f;
     public float investigateWaitTime = 6f;
     public float lookAroundSpeed = 60f;
-    public float maxInvestigateTravelTime = 30f;
+    public float maxInvestigateTravelTime = 10f;
 
     [Header("Animation")]
     public Animator anim;

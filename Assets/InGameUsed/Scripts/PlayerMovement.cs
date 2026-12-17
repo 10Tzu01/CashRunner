@@ -22,6 +22,18 @@ public class PlayerMovement : MonoBehaviour
     public Animator anim;
     public float moveAnimThreshold = 0.15f;
 
+    [Header("Footsteps")]
+    public AudioSource footstepSource;
+    public AudioClip footstepSfx;
+    [Range(0f, 1f)] public float footstepVolume = 0.2f;
+    public float walkPitch = 1f;
+    public float sprintPitch = 1.5f;
+
+    public float walkStepInterval = 0.5f;
+    public float sprintStepInterval = 0.3f;
+
+    private float footstepTimer;
+
     private CharacterController controller;
     private Vector3 horizontalVelocity;
     private float verticalVelocity;
@@ -39,7 +51,13 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        if (GameData.GamePause) return;
+        if (GameData.GamePause)
+        {
+            if (footstepSource != null)
+                footstepSource.Stop();
+
+            return;
+        }
         Keyboard kb = Keyboard.current;
         if (kb == null) return;
 
@@ -79,7 +97,10 @@ public class PlayerMovement : MonoBehaviour
         Vector3 velocity = horizontalVelocity + Vector3.up * verticalVelocity;
         controller.Move(velocity * Time.deltaTime);
 
+        bool isMoving = horizontalVelocity.magnitude > moveAnimThreshold;
+
         UpdateAnimation(input.sqrMagnitude > 0.01f, sprint);
+        UpdateFootsteps(isMoving, sprint);
 
         // ---- Rotate player ----
         if (faceCameraDirection)
@@ -110,5 +131,26 @@ public class PlayerMovement : MonoBehaviour
     {
         Quaternion target = Quaternion.LookRotation(direction);
         transform.rotation = Quaternion.Slerp(transform.rotation, target, turnSpeed * Time.deltaTime);
+    }
+
+    private void UpdateFootsteps(bool isMoving, bool sprinting)
+    {
+        if (footstepSource == null || footstepSfx == null)
+            return;
+
+        if (!isMoving || !controller.isGrounded)
+        {
+            footstepTimer = 0f;
+            footstepSource.Stop();
+            return;
+        }
+
+        footstepSource.clip = footstepSfx;
+
+        // Change playback speed depending on movement.
+        footstepSource.pitch = sprinting ? sprintPitch : walkPitch;
+
+        if (!footstepSource.isPlaying)
+            footstepSource.Play();
     }
 }

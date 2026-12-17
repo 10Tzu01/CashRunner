@@ -45,8 +45,8 @@ public class LoadingScreenManager : MonoBehaviour
         if (loadingBarFill != null)
             loadingBarFill.fillAmount = 1f;
 
-        if (loadingText != null)
-            loadingText.text = "Loading... 100%";
+        //if (loadingText != null)
+        //    loadingText.text = "Loading... 100%";
 
         yield return new WaitForSecondsRealtime(0.5f);
 

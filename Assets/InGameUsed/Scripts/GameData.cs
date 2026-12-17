@@ -38,7 +38,7 @@ public static class GameData
     public static void RaiseAtmBreached(Vector3 atmPosition) => OnAtmBreached?.Invoke(atmPosition);
 
 
-    public static float wantedDuration = 20f;
+    public static float wantedDuration = 5f;
     public static float wantedTimeLeft = 0f;
     public static bool playerSpotted = false;
     public static bool hasLastKnown = false;
