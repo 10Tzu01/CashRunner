@@ -45,6 +45,9 @@ public class AtmSystem : MonoBehaviour
     [Range(0f, 1f)]
     public float ATMSfxVolume = 1f;
 
+    [Header("Break Effect")]
+    public ParticleSystem breakEffectPrefab;
+
     private bool playerInside;
     private bool isSpawning;
     private bool holding;
@@ -183,6 +186,18 @@ public class AtmSystem : MonoBehaviour
                 }
 
                 PlayATMSfx(); // Play sound
+                if (breakEffectPrefab != null)
+                {
+                    ParticleSystem effect = Instantiate(
+                        breakEffectPrefab,
+                        transform.position,
+                        Quaternion.identity
+                    );
+
+                    effect.Play();
+
+                    Destroy(effect.gameObject, 3f);
+                }
 
                 GameData.AddCash(scorePerRob);
                 ShowReward();
